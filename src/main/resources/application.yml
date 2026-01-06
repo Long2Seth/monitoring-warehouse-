@@ -1,0 +1,72 @@
+spring:
+  application:
+    name: dashboard-monitoring
+
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      password: Redis123!
+      database: 0
+      timeout: 60000
+      connect-timeout: 2000
+      lettuce:
+        pool:
+          max-active: 8
+          max-idle: 8
+          min-idle: 0
+          max-wait: -1ms
+
+  datasource:
+    url: jdbc:oracle:thin:@//localhost:1521/XE
+    username: system
+    password: Oracle123!
+    driver-class-name: oracle.jdbc.OracleDriver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 5
+      idle-timeout: 30000
+      max-lifetime: 600000
+      connection-timeout: 30000
+      data-source-properties:
+        oracle.jdbc.ReadTimeout: 60000
+
+  jpa:
+    show-sql: false
+    hibernate:
+      ddl-auto: update
+    generate-ddl: true
+    properties:
+      hibernate:
+        format_sql: false
+        jdbc:
+          batch_size: 20
+          lob:
+            non_contextual_creation: true
+        order_inserts: true
+        order_updates: true
+        hbm2ddl:
+          halt_on_error: false
+
+server:
+  port: 8080
+  tomcat:
+    threads:
+      max: 200
+      min-spare: 10
+    max-connections: 10000
+    accept-count: 100
+
+key:
+  access-token:
+    private-path: ${ACCESS_TOKEN_PRIVATE_PATH:access-refresh-token-keys/access-token-private.key}
+    public-path: ${ACCESS_TOKEN_PUBLIC_PATH:access-refresh-token-keys/access-token-public.key}
+  refresh-token:
+    private-path: ${REFRESH_TOKEN_PRIVATE_PATH:access-refresh-token-keys/refresh-token-private.key}
+    public-path: ${REFRESH_TOKEN_PUBLIC_PATH:access-refresh-token-keys/refresh-token-public.key}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
